@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أرشيف هندسة الأمن السيبراني — نسخة متكاملة</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --panel: #0f1726;
+      --card: #152035;
+      --border: #253654;
+      --accent: #10b981;
+      --accent-ink: #042116;
+      --accent-2: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --glow: rgba(16, 185, 129, 0.14);
+    }
+    body[data-theme="academic"] {
+      --bg: #070d17;
+      --panel: #0f1b2e;
+      --card: #152640;
+      --border: #263f66;
+      --accent: #38bdf8;
+      --accent-ink: #041d2c;
+      --accent-2: #818cf8;
+      --glow: rgba(56, 189, 248, 0.14);
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, var(--glow), var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+    }
+    .app { max-width: 1060px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 14px;
+      background: rgba(15, 23, 38, 0.92); border: 1px solid var(--border);
+      padding: 14px 16px; border-radius: 18px;
+    }
+    .brand h1 { margin: 0; font-size: 19px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .brand small { color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, select, textarea {
+      background: #09101c; color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 11px; font-size: 13px; width: 100%;
+    }
+    .toolbar input { width: 210px; }
+    button {
+      border: none; border-radius: 10px; padding: 8px 13px; font-weight: 700;
+      cursor: pointer; font-size: 12.5px; transition: 0.15s;
+    }
+    button:hover { filter: brightness(1.06); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-sky { background: var(--accent-2); color: #051926; }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-warn { background: var(--warn); color: #1d1200; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .ny-banner {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: linear-gradient(90deg, rgba(16,185,129,.22), rgba(56,189,248,.22));
+      border: 1px solid var(--accent-2); color: #e0f2fe;
+    }
+
+    .countdown-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 16px; margin-bottom: 14px;
+    }
+    .countdown-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 11px; font-size: 12px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .chip strong { color: var(--warn); }
+
+    .breadcrumb {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      margin-bottom: 12px; font-size: 13px; color: var(--muted);
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 15px; margin-bottom: 12px;
+    }
+    .stage-card {
+      background: linear-gradient(160deg, var(--card), var(--panel));
+      border: 1px solid var(--border); border-radius: 18px; padding: 16px;
+      cursor: pointer;
+    }
+    .stage-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .progress {
+      height: 7px; background: #09101c; border-radius: 999px; overflow: hidden; margin-top: 8px;
+    }
+    .progress > div { height: 100%; background: var(--accent); transition: width 0.25s; }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
+    }
+    .pill-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .pill-sky { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .course-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 15px; cursor: pointer;
+    }
+    .course-box:hover { border-color: var(--accent-2); }
+    .subject-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px; margin-bottom: 10px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .tab.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .item-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 13px; padding: 12px; margin-bottom: 10px;
+    }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .hidden { display: none; }
+    .add-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    a.link-btn {
+      display: inline-block; text-decoration: none; background: var(--accent-2);
+      color: #051926; font-weight: 700; padding: 6px 11px; border-radius: 9px; font-size: 12.5px;
+    }
+    .answer-box {
+      margin-top: 8px; padding: 10px; border-radius: 10px;
+      background: #0b1322; border: 1px dashed var(--border);
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+    }
+    #nyModal { z-index: 90; }
+    .ny-card {
+      position: relative; overflow: hidden; text-align: center;
+      background: radial-gradient(circle at top, #1b2f4d, #0d1524 70%);
+      border: 1px solid var(--accent-2);
+    }
+    #nyCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    .ny-content { position: relative; z-index: 2; }
+  </style>
+</head>
+<body data-theme="cyber">
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>🛡️ أرشيف هندسة الأمن السيبراني</h1>
+        <small id="storageMeta">4 مراحل • كورس أول وثاني • بنك أسئلة • مثبّتات • عدّاد امتحانات</small>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="ابحث في المواد والأسئلة..." oninput="renderSearch()" />
+        <button class="btn-ghost" onclick="toggleTheme()">تبديل الثيم</button>
+        <button class="btn-warn" onclick="seedStarterPack()">قالب جاهز</button>
+        <button class="btn-ghost" onclick="openNewYearModal(new Date().getFullYear() + 1)">معاينة السنة الجديدة</button>
+        <button class="btn-ghost" onclick="exportScope('all')">تصدير الكل</button>
+        <button class="btn-ghost" onclick="document.getElementById('importFile').click()">استيراد JSON</button>
+        <button class="btn-danger" onclick="resetAllData()">إعادة ضبط</button>
+        <input id="importFile" type="file" accept=".json" class="hidden" onchange="importData(event)" />
+      </div>
+    </header>
+
+    <div class="countdown-bar">
+      <div>
+        <strong>⏳ جدول الامتحانات والعدّاد التنازلي</strong>
+        <div class="countdown-chips" id="examChips" style="margin-top:6px;"></div>
+      </div>
+      <button class="btn-sky" onclick="openExamModal()">+ إضافة امتحان</button>
+    </div>
+
+    <div id="searchBox" class="card hidden"></div>
+    <div id="breadcrumb" class="breadcrumb"></div>
+    <div id="pinnedBox" class="card hidden"></div>
+    <div id="view"></div>
+  </div>
+
+  <!-- نافذة إضافة امتحان -->
+  <div id="examModal" class="modal-backdrop" onclick="if(event.target===this)closeExamModal()">
+    <div class="modal">
+      <h3 style="margin:0 0 10px;">إضافة موعد امتحان</h3>
+      <div class="stack">
+        <input id="examTitle" type="text" placeholder="مثال: ميد الشبكات أو شهري 1 تشفير" />
+        <select id="examStage">
+          <option value="1">المرحلة الأولى</option>
+          <option value="2">المرحلة الثانية</option>
+          <option value="3">المرحلة الثالثة</option>
+          <option value="4">المرحلة الرابعة</option>
+        </select>
+        <input id="examDate" type="date" />
+        <div class="row-actions">
+          <button class="btn-primary" onclick="saveExam()">حفظ</button>
+          <button class="btn-ghost" onclick="closeExamModal()">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الاحتفال التلقائي بالسنة الجديدة -->
+  <div id="nyModal" class="modal-backdrop" onclick="if(event.target===this)closeNewYearModal()">
+    <div class="modal ny-card">
+      <canvas id="nyCanvas"></canvas>
+      <div class="ny-content">
+        <div class="pill pill-sky" style="margin-bottom:8px;">🎉 احتفال السنة الجديدة</div>
+        <h2 id="nyTitle" style="margin:0 0 8px;">مبارك لكم سنة جديدة!</h2>
+        <p id="nyQuote" class="muted" style="font-size:14px; color:#e2e8f0; line-height:1.7;"></p>
+        <div class="card" style="background:rgba(9,16,28,.75); margin:12px 0; text-align:right;">
+          <strong style="color:var(--accent);">🛡️ رسالة قسم الأمن السيبراني:</strong>
+          <div class="muted" style="margin-top:4px;">بداية جديدة للملازم، المختبرات، والدرجات العالية — رتّب جدولك وابدأ بثقة.</div>
+        </div>
+        <div class="row-actions" style="justify-content:center;">
+          <button class="btn-primary" onclick="launchFireworks(1800)">إطلاق ألعاب نارية ✨</button>
+          <button class="btn-ghost" onclick="closeNewYearModal()">متابعة الدراسة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cyber_archive_v2';
+    const MAX_FILE_BYTES = 1.2 * 1024 * 1024;
+    const NY_QUOTES = [
+      'عام جديد مليء بالإنجازات، الفهم العميق، والتفوق في هندسة الأمن السيبراني.',
+      'سنة جديدة سعيدة! اجعل كل محاضرة ومختبر خطوة أقرب لهدفك الكبير.',
+      'كل عام وأنتم بخير — عام دراسي مثمر ومليء بالنجاحات.'
+    ];
+
+    const defaultData = {
+      theme: 'cyber',
+      exams: [],
+      stages: [1, 2, 3, 4].map(id => ({
+        id,
+        name: `المرحلة ${['الأولى', 'الثانية', 'الثالثة', 'الرابعة'][id - 1]}`,
+        courses: {
+          c1: { name: 'الكورس الأول', subjects: [] },
+          c2: { name: 'الكورس الثاني', subjects: [] }
+        }
+      }))
+    };
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        return { ...cloneDefault(), ...parsed };
+      } catch {
+        return cloneDefault();
+      }
+    }
+
+    let db = loadData();
+    document.body.dataset.theme = db.theme || 'cyber';
+
+    let state = {
+      stageId: null,
+      courseKey: null,
+      subjectId: null,
+      tab: 'materials',
+      difficultyFilter: 'all',
+      quizMode: false,
+      quizIndex: 0,
+      showAnswers: {}
+    };
+
+    let nyAnimId = null;
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        updateStorageMeta();
+      } catch {
+        alert('تنبيه: مساحة التخزين المحلي ممتلئة. يُفضّل استخدام روابط سحابية للملفات الكبيرة بدلاً من رفعها مباشرة.');
+      }
+    }
+
+    function updateStorageMeta() {
+      const bytes = new Blob([localStorage.getItem(STORAGE_KEY) || '']).size;
+      const kb = (bytes / 1024).toFixed(1);
+      document.getElementById('storageMeta').textContent =
+        `4 مراحل • كورس أول وثاني • التخزين المحلي: ${kb} KB`;
+    }
+
+    function toggleTheme() {
+      db.theme = db.theme === 'cyber' ? 'academic' : 'cyber';
+      document.body.dataset.theme = db.theme;
+      save();
+    }
+
+    function getStage() { return db.stages.find(s => s.id === state.stageId) || null; }
+    function getCourse() { const st = getStage(); return st ? st.courses[state.courseKey] : null; }
+    function getSubject() { const co = getCourse(); return co ? co.subjects.find(sub => sub.id === state.subjectId) : null; }
+
+    function stageProgress(stage) {
+      const subs = [...stage.courses.c1.subjects, ...stage.courses.c2.subjects];
+      if (!subs.length) return 0;
+      const done = subs.filter(s => s.studied).length;
+      return Math.round((done / subs.length) * 100);
+    }
+
+    function courseProgress(course) {
+      if (!course.subjects.length) return 0;
+      const done = course.subjects.filter(s => s.studied).length;
+      return Math.round((done / course.subjects.length) * 100);
+    }
+
+    function openExamModal() { document.getElementById('examModal').classList.add('open'); }
+    function closeExamModal() { document.getElementById('examModal').classList.remove('open'); }
+
+    function saveExam() {
+      const title = document.getElementById('examTitle').value.trim();
+      const stageId = Number(document.getElementById('examStage').value);
+      const date = document.getElementById('examDate').value;
+      if (!title || !date) return;
+      db.exams.push({ id: 'ex_' + Date.now(), title, stageId, date });
+      db.exams.sort((a, b) => a.date.localeCompare(b.date));
+      save();
+      document.getElementById('examTitle').value = '';
+      document.getElementById('examDate').value = '';
+      closeExamModal();
+      renderExams();
+    }
+
+    function deleteExam(id) {
+      db.exams = db.exams.filter(e => e.id !== id);
+      save();
+      renderExams();
+    }
+
+    function renderExams() {
+      const box = document.getElementById('examChips');
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      if (!db.exams.length) {
+        box.innerHTML = `<span class="muted">لا توجد امتحانات مجدولة بعد.</span>`;
+        return;
+      }
+      box.innerHTML = db.exams.slice(0, 5).map(ex => {
+        const target = new Date(ex.date + 'T00:00:00');
+        const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+        const label = diff > 0 ? `بعد ${diff} يوم` : diff === 0 ? 'اليوم!' : `مضى ${Math.abs(diff)} يوم`;
+        return `
+          <div class="chip" onclick="goStage(${ex.stageId})" style="cursor:pointer;">
+            <span>م${ex.stageId}: ${escapeHtml(ex.title)}</span>
+            <strong>(${label})</strong>
+            <span onclick="event.stopPropagation(); deleteExam('${ex.id}')" style="color:var(--danger); font-weight:900;">×</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getShortYear(year) {
+      return String(year).slice(-2);
+    }
+
+    function checkNewYearCelebration(force = false) {
+      const now = new Date();
+      const year = now.getFullYear();
+      const isJan1 = now.getMonth() === 0 && now.getDate() === 1;
+
+      const brandTitle = document.querySelector('.brand h1');
+      if (brandTitle && now.getMonth() === 0 && !document.getElementById('nyBadge')) {
+        const span = document.createElement('span');
+        span.id = 'nyBadge';
+        span.className = 'ny-banner';
+        span.textContent = `🎆 سنة ${getShortYear(year)}`;
+        brandTitle.appendChild(span);
+      }
+
+      const key = `sayl_ny_seen_${year}`;
+      if (!force && (!isJan1 || localStorage.getItem(key))) return;
+
+      localStorage.setItem(key, '1');
+      openNewYearModal(year);
+    }
+
+    function openNewYearModal(year = new Date().getFullYear()) {
+      const shortY = getShortYear(year);
+      document.getElementById('nyTitle').textContent = `مبارك لكم سنة ${shortY} الجديدة! (${year})`;
+      document.getElementById('nyQuote').textContent = NY_QUOTES[year % NY_QUOTES.length];
+      document.getElementById('nyModal').classList.add('open');
+      launchFireworks(2600);
+    }
+
+    function closeNewYearModal() {
+      document.getElementById('nyModal').classList.remove('open');
+      if (nyAnimId) cancelAnimationFrame(nyAnimId);
+    }
+
+    function launchFireworks(durationMs = 2000) {
+      const canvas = document.getElementById('nyCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth || 480;
+      canvas.height = canvas.offsetHeight || 300;
+
+      const colors = ['#10b981', '#38bdf8', '#f59e0b', '#f472b6', '#a78bfa'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height / 3,
+        vx: (Math.random() - 0.5) * 7,
+        vy: (Math.random() - 0.7) * 6,
+        r: 2 + Math.random() * 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+
+      const start = performance.now();
+      if (nyAnimId) cancelAnimationFrame(nyAnimId);
+
+      function frame(t) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12;
+          p.life -= 0.015;
+          if (p.life <= 0) continue;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (t - start < durationMs) {
+          nyAnimId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      nyAnimId = requestAnimationFrame(frame);
+    }
+
+    function seedStarterPack() {
+      const starter = {
+        1: {
+          c1: ['أساسيات الحاسوب', 'الرياضيات المتقطعة', 'مقدمة في البرمجة'],
+          c2: ['تصميم المنطق الرقمي', 'هياكل البيانات', 'أساسيات لينكس']
+        },
+        2: {
+          c1: ['شبكات الحاسوب (1)', 'التشفير الكلاسيكي والحديث', 'برمجة الأنظمة'],
+          c2: ['أمن الشبكات', 'قواعد البيانات وأمنها', 'أنظمة التشغيل']
+        },
+        3: {
+          c1: ['أمن التطبيقات والويب', 'التحليل الجنائي الرقمي', 'اختبار الاختراق الأساسي'],
+          c2: ['الاستجابة للحوادث', 'أمن السحابة', 'البرمجة العكسية']
+        },
+        4: {
+          c1: ['عمليات الأمن (SOC)', 'إدارة المخاطر والحوكمة', 'مشروع التخرج (1)'],
+          c2: ['التهديدات المتقدمة (APT)', 'أمن إنترنت الأشياء', 'مشروع التخرج (2)']
+        }
+      };
+
+      for (const st of db.stages) {
+        for (const ck of ['c1', 'c2']) {
+          const existing = new Set(st.courses[ck].subjects.map(s => s.name));
+          for (const name of starter[st.id][ck]) {
+            if (!existing.has(name)) {
+              st.courses[ck].subjects.push({
+                id: `sub_${st.id}_${ck}_${name.replace(/\s+/g, '_')}`,
+                name,
+                studied: false,
+                materials: [],
+                monthly: [],
+                midterm: [],
+                final: []
+              });
+            }
+          }
+        }
+      }
+      save();
+      render();
+    }
+
+    function goHome() { state = { ...state, stageId: null, courseKey: null, subjectId: null, quizMode: false }; render(); }
+    function goStage(id) { state = { ...state, stageId: id, courseKey: null, subjectId: null, quizMode: false }; render(); }
+    function goCourse(key) { state = { ...state, courseKey: key, subjectId: null, tab: 'materials', quizMode: false }; render(); }
+    function goSubject(id) { state = { ...state, subjectId: id, tab: 'materials', difficultyFilter: 'all', quizMode: false, quizIndex: 0 }; render(); }
+
+    function addSubject() {
+      const inp = document.getElementById('newSubjectName');
+      const name = inp.value.trim();
+      if (!name) return;
+      getCourse().subjects.push({
+        id: 'sub_' + Date.now(),
+        name,
+        studied: false,
+        materials: [],
+        monthly: [],
+        midterm: [],
+        final: []
+      });
+      save();
+      inp.value = '';
+      render();
+    }
+
+    function toggleStudied(id) {
+      const sub = getCourse().subjects.find(s => s.id === id);
+      if (sub) sub.studied = !sub.studied;
+      save();
+      render();
+    }
+
+    function deleteSubject(id) {
+      const co = getCourse();
+      co.subjects = co.subjects.filter(s => s.id !== id);
+      save();
+      render();
+    }
+
+    function readLocalFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve(null);
+        if (file.size > MAX_FILE_BYTES) {
+          return reject(new Error('حجم الملف أكبر من 1.2MB. استخدم رابط Drive/سحابة بدلاً من الرفع المباشر.'));
+        }
+        const reader = new FileReader();
+        reader.onload = () => resolve({ name: file.name, dataUrl: reader.result });
+        reader.onerror = () => reject(new Error('تعذر قراءة الملف'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addEntry() {
+      const sub = getSubject();
+      if (!sub) return;
+      const title = document.getElementById('entryTitle').value.trim();
+      const link = document.getElementById('entryLink').value.trim();
+      const notes = document.getElementById('entryNotes').value.trim();
+      const answer = (document.getElementById('entryAnswer')?.value || '').trim();
+      const category = document.getElementById('entryCategory')?.value || 'lecture';
+      const difficulty = document.getElementById('entryDifficulty')?.value || 'medium';
+      const fileInput = document.getElementById('entryFile');
+
+      if (!title && !notes && !link && !fileInput?.files?.[0]) return;
+
+      let fileData = null;
+      if (fileInput?.files?.[0]) {
+        try {
+          fileData = await readLocalFile(fileInput.files[0]);
+        } catch (err) {
+          alert(err.message);
+          return;
+        }
+      }
+
+      sub[state.tab].unshift({
+        id: 'e_' + Date.now(),
+        title: title || 'بدون عنوان',
+        link,
+        notes,
+        answer,
+        category,
+        difficulty,
+        wrongCount: 0,
+        pinned: false,
+        fileData
+      });
+      save();
+      render();
+    }
+
+    function togglePin(tab, id) {
+      const item = getSubject()[tab].find(e => e.id === id);
+      if (!item) return;
+      const pinnedCount = countPinned();
+      if (!item.pinned && pinnedCount >= 3) {
+        alert('الحد الأقصى للتثبيت السريع هو 3 عناصر لتبقى القائمة مركّزة وقت الامتحان.');
+        return;
+      }
+      item.pinned = !item.pinned;
+      save();
+      render();
+    }
+
+    function markWrong(tab, id) {
+      const item = getSubject()[tab].find(e => e.id === id);
+      if (item) item.wrongCount = (item.wrongCount || 0) + 1;
+      save();
+      render();
+    }
+
+    function deleteEntry(tab, id) {
+      const sub = getSubject();
+      sub[tab] = sub[tab].filter(e => e.id !== id);
+      save();
+      render();
+    }
+
+    function countPinned() {
+      let n = 0;
+      for (const st of db.stages) {
+        for (const ck of ['c1', 'c2']) {
+          for (const sub of st.courses[ck].subjects) {
+            for (const tab of ['materials', 'monthly', 'midterm', 'final']) {
+              n += sub[tab].filter(e => e.pinned).length;
+            }
+          }
+        }
+      }
+      return n;
+    }
+
+    function renderPinned() {
+      const box = document.getElementById('pinnedBox');
+      const items = [];
+      for (const st of db.stages) {
+        for (const ck of ['c1', 'c2']) {
+          const co = st.courses[ck];
+          for (const sub of co.subjects) {
+            for (const tab of ['materials', 'monthly', 'midterm', 'final']) {
+              for (const e of sub[tab]) {
+                if (e.pinned) items.push({ st, ck, co, sub, tab, e });
+              }
+            }
+          }
+        }
+      }
+      if (!items.length) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <strong style="color:var(--accent-2);">📌 المثبّتات السريعة (ليلة الامتحان)</strong>
+        <div class="grid-4" style="margin-top:8px;">
+          ${items.map(({ st, ck, sub, tab, e }) => `
+            <div class="item-card" style="margin:0; cursor:pointer;" onclick="state.stageId=${st.id}; state.courseKey='${ck}'; state.subjectId='${sub.id}'; state.tab='${tab}'; render();">
+              <div class="muted">${st.name} • ${escapeHtml(sub.name)}</div>
+              <strong>${escapeHtml(e.title)}</strong>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderBreadcrumb() {
+      const el = document.getElementById('breadcrumb');
+      const parts = [`<button class="btn-ghost" onclick="goHome()">المراحل الأربع</button>`];
+      const st = getStage();
+      const co = getCourse();
+      const sub = getSubject();
+      if (st) parts.push(`<span>/</span><button class="btn-ghost" onclick="goStage(${st.id})">${st.name}</button>`);
+      if (co) parts.push(`<span>/</span><button class="btn-ghost" onclick="goCourse('${state.courseKey}')">${co.name}</button>`);
+      if (sub) parts.push(`<span>/</span><strong>${escapeHtml(sub.name)}</strong>`);
+      el.innerHTML = parts.join(' ');
+    }
+
+    function render() {
+      renderExams();
+      renderPinned();
+      renderBreadcrumb();
+      renderSearch();
+      updateStorageMeta();
+
+      const view = document.getElementById('view');
+
+      if (!state.stageId) {
+        view.innerHTML = `
+          <div class="grid-4">
+            ${db.stages.map(st => {
+              const p = stageProgress(st);
+              const total = st.courses.c1.subjects.length + st.courses.c2.subjects.length;
+              return `
+                <div class="stage-card" onclick="goStage(${st.id})">
+                  <span class="pill">هندسة أمن سيبراني</span>
+                  <h2 style="margin:8px 0 6px;">${st.name}</h2>
+                  <div class="muted">كورس 1: ${st.courses.c1.subjects.length} • كورس 2: ${st.courses.c2.subjects.length}</div>
+                  <div class="progress"><div style="width:${p}%"></div></div>
+                  <div style="margin-top:8px; display:flex; justify-content:space-between; font-size:12.5px;">
+                    <span>الإنجاز: ${p}%</span>
+                    <span style="color:var(--accent); font-weight:700;">${total} مواد ←</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const st = getStage();
+      if (!state.courseKey) {
+        view.innerHTML = `
+          <div class="card">
+            <h2 style="margin:0 0 4px;">${st.name}</h2>
+            <div class="muted">اختر الكورس لإدارة المواد والامتحانات وتصدير بيانات الكورس</div>
+          </div>
+          <div class="grid-2">
+            ${['c1', 'c2'].map(key => {
+              const co = st.courses[key];
+              const p = courseProgress(co);
+              return `
+                <div class="course-box" onclick="goCourse('${key}')">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3 style="margin:0;">${co.name}</h3>
+                    <span class="pill pill-sky">${co.subjects.length} مواد</span>
+                  </div>
+                  <div class="progress"><div style="width:${p}%"></div></div>
+                  <div style="margin-top:8px; display:flex; justify-content:space-between; font-size:12.5px;">
+                    <span class="muted">نسبة الإنجاز: ${p}%</span>
+                    <button class="btn-ghost" onclick="event.stopPropagation(); exportScope('course', ${st.id}, '${key}')">تصدير الكورس</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const co = getCourse();
+      if (!state.subjectId) {
+        view.innerHTML = `
+          <div class="card">
+            <h2 style="margin:0 0 10px;">${st.name} — ${co.name}</h2>
+            <div class="add-form">
+              <input id="newSubjectName" type="text" placeholder="اسم المادة (مثال: الشبكات، التشفير، لينكس...)" />
+              <button class="btn-primary" onclick="addSubject()">+ إضافة مادة</button>
+            </div>
+            ${!co.subjects.length ? `<div class="muted">لا توجد مواد مضافة بعد. أضف مادة أو اضغط «قالب جاهز».</div>` : ''}
+            ${co.subjects.map(sub => {
+              const qCount = sub.monthly.length + sub.midterm.length + sub.final.length;
+              return `
+                <div class="subject-row">
+                  <div style="flex:1; min-width:220px; cursor:pointer;" onclick="goSubject('${sub.id}')">
+                    <strong>${escapeHtml(sub.name)}</strong>
+                    <span class="pill ${sub.studied ? '' : 'pill-warn'}" style="margin-right:6px;">
+                      ${sub.studied ? 'مكتملة' : 'قيد الدراسة'}
+                    </span>
+                    <div class="muted" style="margin-top:4px;">
+                      ملازم: ${sub.materials.length} • أسئلة امتحانات: ${qCount} (شهري ${sub.monthly.length} / ميد ${sub.midterm.length} / نهائي ${sub.final.length})
+                    </div>
+                  </div>
+                  <div class="row-actions">
+                    <button class="btn-sky" onclick="goSubject('${sub.id}')">فتح</button>
+                    <button class="btn-ghost" onclick="toggleStudied('${sub.id}')">تغيير الحالة</button>
+                    <button class="btn-ghost" onclick="exportScope('subject', ${st.id}, '${state.courseKey}', '${sub.id}')">تصدير</button>
+                    <button class="btn-danger" onclick="deleteSubject('${sub.id}')">حذف</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const sub = getSubject();
+      const tabLabels = {
+        materials: 'المواد والملازم',
+        monthly: 'أسئلة شهري',
+        midterm: 'أسئلة ميد (Mid)',
+        final: 'أسئلة نهائي'
+      };
+      const isExamTab = state.tab !== 'materials';
+      let entries = sub[state.tab] || [];
+
+      if (isExamTab) {
+        if (state.difficultyFilter === 'wrong') entries = entries.filter(e => (e.wrongCount || 0) > 0);
+        else if (state.difficultyFilter !== 'all') entries = entries.filter(e => e.difficulty === state.difficultyFilter);
+      }
+
+      const catLabels = { lecture: 'محاضرة / ملزمة', lab: 'مختبر (Lab)', summary: 'ملخص دكتور/ة' };
+      const diffLabels = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' };
+
+      view.innerHTML = `
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; margin-bottom:10px;">
+            <h2 style="margin:0;">${escapeHtml(sub.name)}</h2>
+            ${isExamTab && entries.length ? `
+              <button class="btn-warn" onclick="state.quizMode = !state.quizMode; state.quizIndex = 0; render();">
+                ${state.quizMode ? 'الخروج من وضع الاختبار' : '🎯 وضع اختبار ذاتي'}
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="tabs">
+            ${Object.entries(tabLabels).map(([key, label]) => `
+              <button class="btn-ghost tab ${state.tab === key ? 'active' : ''}" onclick="state.tab='${key}'; state.quizMode=false; state.difficultyFilter='all'; render();">
+                ${label} (${sub[key].length})
+              </button>
+            `).join('')}
+          </div>
+
+          ${isExamTab ? `
+            <div class="row-actions" style="margin-bottom:12px;">
+              ${['all', 'easy', 'medium', 'hard', 'wrong'].map(f => `
+                <button class="btn-ghost ${state.difficultyFilter === f ? 'tab active' : ''}" onclick="state.difficultyFilter='${f}'; render();">
+                  ${f === 'all' ? 'الكل' : f === 'wrong' ? 'أخطأت فيها' : diffLabels[f]}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${state.quizMode && entries.length ? renderQuizBox(entries) : ''}
+
+          <div class="card" style="background:var(--card);">
+            <h4 style="margin:0 0 8px;">إضافة عنصر جديد إلى: ${tabLabels[state.tab]}</h4>
+            <div class="stack">
+              <div class="form-grid">
+                <input id="entryTitle" type="text" placeholder="العنوان / نص السؤال المختصر" />
+                ${!isExamTab ? `
+                  <select id="entryCategory">
+                    <option value="lecture">محاضرة / ملزمة</option>
+                    <option value="lab">مختبر (Lab)</option>
+                    <option value="summary">ملخص دكتور/ة</option>
+                  </select>
+                ` : `
+                  <select id="entryDifficulty">
+                    <option value="easy">سهل</option>
+                    <option value="medium" selected>متوسط</option>
+                    <option value="hard">صعب</option>
+                  </select>
+                `}
+              </div>
+              <input id="entryLink" type="url" placeholder="رابط تحميل الملف (Google Drive / PDF / رابط مباشر - اختياري)" />
+              <input id="entryFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.md,.json" />
+              <textarea id="entryNotes" rows="2" placeholder="تفاصيل السؤال أو ملاحظات المادة..."></textarea>
+              ${isExamTab ? `<textarea id="entryAnswer" rows="2" placeholder="الإجابة النموذجية / شرح الحل (للاختبار الذاتي)..."></textarea>` : ''}
+              <button class="btn-primary" onclick="addEntry()">حفظ الإضافة</button>
+            </div>
+          </div>
+
+          ${!entries.length ? `<div class="muted">لا توجد عناصر مطابقة في هذا القسم.</div>` : ''}
+          ${entries.map(e => {
+            const ansOpen = !!state.showAnswers[e.id];
+            return `
+              <div class="item-card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
+                  <div>
+                    <strong>${escapeHtml(e.title)}</strong>
+                    ${!isExamTab ? `<span class="pill pill-sky">${catLabels[e.category] || 'ملزمة'}</span>` : `<span class="pill pill-warn">${diffLabels[e.difficulty] || 'متوسط'}</span>`}
+                    ${e.wrongCount ? `<span class="pill" style="background:rgba(239,68,68,.2); color:#fca5a5;">أخطاء: ${e.wrongCount}</span>` : ''}
+                  </div>
+                  <div class="row-actions" style="margin:0;">
+                    <button class="btn-ghost" onclick="togglePin('${state.tab}','${e.id}')">${e.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
+                    ${isExamTab ? `<button class="btn-warn" onclick="markWrong('${state.tab}','${e.id}')">أخطأت فيها</button>` : ''}
+                    <button class="btn-danger" onclick="deleteEntry('${state.tab}','${e.id}')">حذف</button>
+                  </div>
+                </div>
+                ${e.notes ? `<p style="margin:8px 0; white-space:pre-line;">${escapeHtml(e.notes)}</p>` : ''}
+                ${e.answer ? `
+                  <button class="btn-ghost" onclick="state.showAnswers['${e.id}']=!state.showAnswers['${e.id}']; render();">
+                    ${ansOpen ? 'إخفاء الإجابة' : 'إظهار الإجابة النموذجية'}
+                  </button>
+                  ${ansOpen ? `<div class="answer-box">${escapeHtml(e.answer)}</div>` : ''}
+                ` : ''}
+                <div class="row-actions">
+                  ${e.link ? `<a class="link-btn" href="${escapeAttr(e.link)}" target="_blank" rel="noopener">فتح / تحميل الرابط</a>` : ''}
+                  ${e.fileData ? `<a class="link-btn" href="${e.fileData.dataUrl}" download="${escapeAttr(e.fileData.name)}">تنزيل: ${escapeHtml(e.fileData.name)}</a>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderQuizBox(entries) {
+      const idx = Math.min(state.quizIndex, entries.length - 1);
+      const q = entries[idx];
+      const show = !!state.showAnswers['quiz_' + q.id];
+      return `
+        <div class="card" style="border-color:var(--warn);">
+          <div style="display:flex; justify-content:space-between;">
+            <strong>سؤال ${idx + 1} من ${entries.length}</strong>
+            <span class="muted">وضع الاختبار الذاتي</span>
+          </div>
+          <h3 style="margin:8px 0;">${escapeHtml(q.title)}</h3>
+          ${q.notes ? `<p class="muted" style="white-space:pre-line;">${escapeHtml(q.notes)}</p>` : ''}
+          <button class="btn-sky" onclick="state.showAnswers['quiz_${q.id}']=!state.showAnswers['quiz_${q.id}']; render();">
+            ${show ? 'إخفاء الحل' : 'كشف الحل'}
+          </button>
+          ${show ? `<div class="answer-box">${escapeHtml(q.answer || 'لا توجد إجابة محفوظة لهذا السؤال.')}</div>` : ''}
+          <div class="row-actions">
+            <button class="btn-danger" onclick="markWrong('${state.tab}','${q.id}'); state.quizIndex=(idx+1)%${entries.length}; render();">صعب / أخطأت</button>
+            <button class="btn-primary" onclick="state.quizIndex=(idx+1)%${entries.length}; render();">السؤال التالي ←</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSearch() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const box = document.getElementById('searchBox');
+      if (!q) { box.classList.add('hidden'); return; }
+      const results = [];
+      for (const st of db.stages) {
+        for (const ck of ['c1', 'c2']) {
+          for (const sub of st.courses[ck].subjects) {
+            if (sub.name.toLowerCase().includes(q)) {
+              results.push({ label: `${st.name} / ${st.courses[ck].name} / ${sub.name}`, stId: st.id, ck, subId: sub.id, tab: 'materials' });
+            }
+            for (const tab of ['materials', 'monthly', 'midterm', 'final']) {
+              for (const item of sub[tab]) {
+                if ((item.title + ' ' + item.notes + ' ' + (item.answer || '')).toLowerCase().includes(q)) {
+                  results.push({ label: `${st.name} / ${sub.name} — ${item.title}`, stId: st.id, ck, subId: sub.id, tab });
+                }
+              }
+            }
+          }
+        }
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <strong>نتائج البحث (${results.length}):</strong>
+        ${!results.length ? `<div class="muted" style="margin-top:6px;">لا توجد نتائج.</div>` : ''}
+        ${results.slice(0, 12).map(r => `
+          <div class="item-card" style="margin-top:8px; cursor:pointer;" onclick="state.stageId=${r.stId}; state.courseKey='${r.ck}'; state.subjectId='${r.subId}'; state.tab='${r.tab}'; document.getElementById('searchInput').value=''; render();">
+            ${escapeHtml(r.label)}
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function exportScope(scope, stageId, courseKey, subjectId) {
+      let payload = { scope, exportedAt: new Date().toISOString() };
+      let filename = 'cyber-archive-all.json';
+
+      if (scope === 'all') {
+        payload.data = db;
+      } else if (scope === 'course') {
+        const st = db.stages.find(s => s.id === stageId);
+        payload.stageId = stageId;
+        payload.courseKey = courseKey;
+        payload.course = st.courses[courseKey];
+        filename = `stage-${stageId}-${courseKey}.json`;
+      } else if (scope === 'subject') {
+        const st = db.stages.find(s => s.id === stageId);
+        const sub = st.courses[courseKey].subjects.find(s => s.id === subjectId);
+        payload.stageId = stageId;
+        payload.courseKey = courseKey;
+        payload.subject = sub;
+        filename = `subject-${sub.name.replace(/\s+/g, '-')}.json`;
+      }
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.scope === 'subject' && parsed.subject) {
+            const st = db.stages.find(s => s.id === parsed.stageId) || db.stages[0];
+            const co = st.courses[parsed.courseKey] || st.courses.c1;
+            co.subjects.push({ ...parsed.subject, id: 'sub_' + Date.now() });
+          } else if (parsed.scope === 'course' && parsed.course) {
+            const st = db.stages.find(s => s.id === parsed.stageId) || db.stages[0];
+            st.courses[parsed.courseKey] = parsed.course;
+          } else if (parsed.data && Array.isArray(parsed.data.stages)) {
+            db = { ...cloneDefault(), ...parsed.data };
+          } else if (Array.isArray(parsed.stages)) {
+            db = { ...cloneDefault(), ...parsed };
+          } else {
+            throw new Error('format');
+          }
+          save();
+          render();
+          alert('تم الاستيراد بنجاح.');
+        } catch {
+          alert('ملف JSON غير متوافق.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetAllData() {
+      if (!confirm('هل أنت متأكد من مسح جميع المواد والأسئلة والامتحانات؟')) return;
+      db = cloneDefault();
+      save();
+      goHome();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str ?? '').replace(/"/g, '&quot;');
+    }
+
+    render();
+    checkNewYearCelebration();
+  </script>
+</body>
+</html>
